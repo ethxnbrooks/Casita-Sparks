@@ -1,0 +1,271 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family:Arial, Helvetica, sans-serif;
+    background-color: #fdf2e4;
+    color: #2b1d16;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 700px;
+}
+
+.hidden {
+    display: none;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fffaf2;
+    border: 2px solid #2b1d16;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+}
+
+.sparks-text {
+    font-weight: bold;
+    color: #c84b31;
+}
+
+.card {
+    background-color: #fffaf2;
+    border: 3px solid #2b1d16;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 5px 5px 0 #2b1d16;
+}
+
+.center {
+    text-align: center;
+}
+
+.big-emoji {
+    font-size: 52px;
+    margin-bottom: 8px;
+}
+
+h1 {
+    margin: 0 0 10px 0;
+    color: #c84b31;
+}
+
+h2 {
+    margin: 0 0 8px 0;
+}
+
+p {
+    line-height: 1.4;
+}
+
+.pace-box {
+    margin: 18px 0;
+}
+
+select {
+    padding: 6px 10px;
+    font-size: 15px;
+    border: 2px solid #2b1d16;
+    border-radius: 6px;
+    background-color: #ffffff;
+}
+
+.btn {
+    padding: 10px 16px;
+    font-size: 15px;
+    font-weight: bold;
+    border: 2px solid #2b1d16;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #2b1d16;
+    cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+    background-color: #ffe8cc;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.main-btn {
+    background-color: #c84b31;
+    color: #ffffff;
+}
+
+.main-btn:hover:not(:disabled) {
+    background-color: #a83a23;
+}
+
+.small-btn {
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+.rooms-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+@media (max-width: 560px) {
+    .rooms-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+.room-box {
+    background-color: #ffffff;
+    border: 2px solid #2b1d16;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.room-box.won {
+    background-color: #e4f7ee;
+}
+
+.tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: bold;
+    background-color: #ffd166;
+    padding: 3px 8px;
+    border-radius: 12px;
+    margin-bottom: 6px;
+}
+
+.room-box.won .tag {
+    background-color: #2a9d8f;
+    color: #ffffff;
+}
+
+.candle-btn {
+    width: 100%;
+    background-color: #ffd166;
+    padding: 12px;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    border-bottom: 2px dashed #cbb7a3;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+}
+
+.timer-box {
+    background-color: #ffe3d8;
+    border: 2px solid #2b1d16;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.game-area {
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.grid-box {
+    display: grid;
+    grid-template-columns: repeat(3, 72px);
+    gap: 8px;
+}
+
+.cell {
+    width: 72px;
+    height: 72px;
+    border: 2px solid #2b1d16;
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.cell.gap {
+    background-color: #e6dcd2
+}
+
+.cell.fixed {
+    background-color: #fff3c4;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.clue-card {
+    background-color: #fff3c4;
+    border: 2px solid #2b1d16;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.status-banner {
+    width: 100%;
+    text-align: center;
+    padding: 8px;
+    border: 2px solid #2b1d16;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.safe-banner {
+    background-color: #d8f3dc;
+}
+
+.danger-banner {
+    background-color: #ffd6d6;
+    color: #9e1b1b;
+}
+
+.result-box p {
+    font-weight: bold;
+}
+
+.finale-box {
+    background-color: #fff4cc
+}
+
+.small.note {
+    font-size: 13px;
+    color: #665246;
+    margin-bottom: 16px;
+}
