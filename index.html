@@ -61,7 +61,7 @@
                             <p><strong>Gossip Hunt:</strong>Read the clue and click who likes you.</p>
                             <button class="btn play-room-btn" data-room="dolores">Join Room</button>
                         </div>
-                        
+
                     <div class="room-box bonus-box" id="room-card-camilo">
                         <span class="tag bonus-tag" id="tag-camilo">Bonus Room</span>
                         <h3>Camilo's Plaza</h3>
@@ -99,15 +99,20 @@
             </div>
 
             <!-- Finish Game Screen -->
+             <!-- Finish Game Screen -->
              <div id="finale-screen" class="screen">
                 <div class="card center finale-box">
                     <h2>The Candle is Revived!</h2>
                     <p>You collected <span id="finale-spark-count">4</span> sparks and saved the miracle!</p>
                     <p class="small-note">You're a true miracle to the Madrigal family!</p>
+                    <div id="candle-scene" class="candle-scene">
+                        <div id="candle-flame" class="candle-flame">🕯️</div>
+                        <p id="candle-status">Click the candle to send a final spark into the miracle!</p>
+                        <button id="kindle-btn" class="btn small-btn">Kindle the Candle</button>
+                    </div>
                     <button id="restart-btn" class="btn main-btn">Play Again</button>
                 </div>
              </div>
-         </div>
 
          <script src="main.js"></script>
     </body>

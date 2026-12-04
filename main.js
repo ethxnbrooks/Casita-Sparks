@@ -455,7 +455,7 @@ function setupCamiloGame() {
 
     if (mirabelWatching) {
       banner.className = "status-banner danger-banner";
-      banner.textContent = "👀 Mirabel is looking!";
+      banner.textContent = "Mirabel is looking!";
 
       if (myAction === crowdAction) {
         safeCount++;
@@ -485,6 +485,31 @@ function setupCamiloGame() {
   area.appendChild(choiceRow);
 }
 
+function setupCandleRoom() {
+    let flame = document.getElementById("candle-flame");
+    let status = document.getElementById("candle-status");
+    let kindleBtn = document.getElementById("kindle-btn");
+    let litCount = 0;
+
+    flame.textContent = "🕯️";
+    status.textContent = "The candle is flickering! Click Kindle to brighten it.";
+
+    kindleBtn.onclick = function () {
+        litCount++;
+        playBeep(520 + litCount * 90, 0.12);
+
+        if (litCount === 1) {
+            flame.textContent = "✨🕯️✨";
+            status.textContent = "A warm glow returns to the Casita!";
+        } else if (litCount === 2) {
+            flame.textContent = "🌟🕯️🌟";
+            status.textContent = "The family gifts shine brighter than ever!";
+        } else {
+            flame.textContent = "🔥✨🌟";
+            status.textContent = "The miracle burns bright—the Casita is saved!";
+        }
+    };
+}
 // Button clicks
 document.getElementById("start-btn").addEventListener("click", function () {
   playBeep(520, 0.1);
@@ -536,6 +561,7 @@ document.getElementById("candle-room-btn").addEventListener("click", function ()
   document.getElementById("finale-spark-count").textContent = countSparks();
   playBeep(750, 0.3);
   showScreen("finale-screen");
+  setupCandleRoom();
   playRoomMusic("candle");
 });
 
