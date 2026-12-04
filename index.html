@@ -54,8 +54,53 @@
                             <p><strong>Renovation:</strong>Move the stone blocs over all three gaps.</p>
                             <button class="btn play-room-btn" data-room="luisa">Join Room</button>                        </div>
                     </div>
+
+                    <div class="room-box bonus-box" id="room-card-camilo">
+                        <span class="tag bonus-tag" id="tag-camilo">Bonus Room</span>
+                        <h3>Camilo's Plaza</h3>
+                        <p><strong>Camouflage:</strong> Match the crowd before Mirabel looks!</p>
+                        <button class="btn play-room-btn" data-room="camilo">Join Room</button>
+                    </div>
+                    </div>
+
+                    <div class="candle-area">
+                        <button id="candle-room-btn" class="btn candle-btn" disabled>
+                            Visit Candle Room (Requires 4 Sparks)
+                        </button>
+                    </div>
               </div>
         </div>
+
+        <!-- Game Screens -->
+         <div id="game-screen" class="screen">
+            <div class="card">
+                <div class="game-header">
+                    <div>
+                        <div class="timer-box">Time: <span id="timer-num">00:35</span></div>
+                    </div>
+
+                    <div id="game-area" class="game-area"></div>
+
+                    <div id="result-box" class="result-box hidden">
+                        <p id="result-msg"></p>
+                        <button id="retry-btn" class="btn">Try Again</button>
+                        <button id="hub-btn" class="btn main-btn">Back to Hub</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Finish Game Screen -->
+             <div id="finale-screen" class="screen">
+                <div class="card centre finale-box">
+                    <h2>The Candle is Revived!</h2>
+                    <p>You collected <span id="finale-spark-count">4</span>sparks and saved the miracle!</p>
+                    <p class="small-note">You're a true miracle to the Madrigal family!</p>
+                    <button id="restart-btn" class="btn main-btn">Play Again</button>
+                </div>
+             </div>
+         </div>
+
+         <script src="main.js"></script>
         </main>
     </body>
 </html>
