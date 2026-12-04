@@ -260,3 +260,280 @@ function setupIsabelaGame() {
         area.appendChild(checkBtn);
     }, 4000);
 }
+
+// Imported from Notepad
+
+
+// 2. Luisa: Move stone block onto 3 gaps
+function setupLuisaGame() {
+  document.getElementById("room-title").textContent = " Luisa's Town";
+  document.getElementById("room-help").textContent =
+    "Use arrow keys or buttons to move onto all 3 gaps.";
+  let area = document.getElementById("game-area");
+  area.innerHTML = "";
+
+  let playerPos = 4;
+  let gaps = [0, 2, 7];
+  let fixedGaps = [];
+
+  let gridDiv = document.createElement("div");
+  gridDiv.className = "grid-box";
+
+  for (let i = 0; i < 9; i++) {
+    let cell = document.createElement("div");
+    cell.className = "cell";
+    gridDiv.appendChild(cell);
+  }
+
+  function drawLuisaBoard() {
+    let cells = gridDiv.querySelectorAll(".cell");
+    for (let i = 0; i < 12; i++) {
+      cells[i].className = "cell";
+      cells[i].textContent = "";
+
+      if (fixedGaps.indexOf(i) !== -1) {
+        cells[i].classList.add("fixed");
+        cells[i].textContent = "Done";
+      } else if (gaps.indexOf(i) !== -1) {
+        cells[i].classList.add("gap");
+        cells[i].textContent = "Gap";
+      }
+
+      if (i === playerPos) {
+        cells[i].textContent = "Wall";
+      }
+    }
+  }
+
+  function moveBlock(direction) {
+    let row = Math.floor(playerPos / 3);
+    let col = playerPos % 3;
+
+    if (direction === "up" && row > 0) playerPos -= 3;
+    if (direction === "down" && row < 2) playerPos += 3;
+    if (direction === "left" && col > 0) playerPos -= 1;
+    if (direction === "right" && col < 2) playerPos += 1;
+
+    playBeep(350, 0.05);
+
+    if (gaps.indexOf(playerPos) !== -1 && fixedGaps.indexOf(playerPos) === -1) {
+      fixedGaps.push(playerPos);
+      playBeep(560, 0.1);
+    }
+
+    drawLuisaBoard();
+
+    if (fixedGaps.length === gaps.length) {
+      finishRound(true, "Town fixed! You got Luisa's spark!");
+    }
+  }
+
+  let controls = document.createElement("div");
+  controls.className = "button-row";
+
+  let dirs = [
+    ["Up", "up"],
+    ["Left", "left"],
+    ["Down", "down"],
+    ["Right", "right"]
+  ];
+
+  for (let i = 0; i < dirs.length; i++) {
+    let btn = document.createElement("button");
+    btn.className = "btn small-btn";
+    btn.textContent = dirs[i][0];
+    btn.addEventListener("click", function () {
+      moveBlock(dirs[i][1]);
+    });
+    controls.appendChild(btn);
+  }
+
+  document.onkeydown = function (event) {
+    if (currentRoom !== "luisa") return;
+    if (event.key === "ArrowUp") moveBlock("up");
+    if (event.key === "ArrowDown") moveBlock("down");
+    if (event.key === "ArrowLeft") moveBlock("left");
+    if (event.key === "ArrowRight") moveBlock("right");
+  };
+
+  area.appendChild(gridDiv);
+  area.appendChild(controls);
+  drawLuisaBoard();
+}
+
+// 3. Dolores: Gossip Hunt
+function setupDoloresGame() {
+  document.getElementById("room-title").textContent = "👂 Dolores's Window";
+  document.getElementById("room-help").textContent =
+    "Read the clue and click the person who likes you!";
+  let area = document.getElementById("game-area");
+  area.innerHTML = "";
+
+  let clueBox = document.createElement("div");
+  clueBox.className = "clue-card";
+  clueBox.textContent =
+    'Clue: "The person who likes you wears a hat, has tea, and does NOT wear red."';
+
+  let people = [
+    { name: "Mateo", info: " Hat •  Tea •  Blue shirt", isMatch: true },
+    { name: "Sofia", info: " Hat •  Tea •  Red dress", isMatch: false },
+    { name: "Lucas", info: " Cap •  Coffee •  Blue shirt", isMatch: false }
+  ];
+
+  let btnRow = document.createElement("div");
+  btnRow.className = "button-row";
+
+  for (let i = 0; i < people.length; i++) {
+    let p = people[i];
+    let pBtn = document.createElement("button");
+    pBtn.className = "btn";
+    pBtn.innerHTML = p.name + "<br><small>" + p.info + "</small>";
+    pBtn.addEventListener("click", function () {
+      if (p.isMatch) {
+        finishRound(true, "You heard right! " + p.name + " likes you. Spark earned!");
+      } else {
+        finishRound(false, p.name + " does not match the clue. Try again!");
+      }
+    });
+    btnRow.appendChild(pBtn);
+  }
+
+  area.appendChild(clueBox);
+  area.appendChild(btnRow);
+}
+
+// 4. Camilo: Camouflage bonus room
+function setupCamiloGame() {
+  document.getElementById("room-title").textContent = " Camilo's Plaza";
+  document.getElementById("room-help").textContent =
+    "Match your disguise to the crowd 3 times when Mirabel looks!";
+  let area = document.getElementById("game-area");
+  area.innerHTML = "";
+
+  let actions = [" Dancing", " Carrying Fruit", " Playing Horn"];
+  let crowdAction = actions[0];
+  let myAction = actions[1];
+  let mirabelWatching = false;
+  let safeCount = 0;
+
+  let banner = document.createElement("div");
+  banner.className = "status-banner safe-banner";
+  banner.textContent = "Mirabel is not looking yet...";
+
+  let crowdText = document.createElement("div");
+  crowdText.className = "clue-card";
+  crowdText.textContent = "Crowd is: " + crowdAction;
+
+  let myText = document.createElement("p");
+  myText.textContent = "Your disguise: " + myAction + " | Safe checks: 0 / 3";
+
+  let choiceRow = document.createElement("div");
+  choiceRow.className = "button-row";
+
+  for (let i = 0; i < actions.length; i++) {
+    let act = actions[i];
+    let btn = document.createElement("button");
+    btn.className = "btn small-btn";
+    btn.textContent = act;
+    btn.addEventListener("click", function () {
+      myAction = act;
+      playBeep(460, 0.05);
+      myText.textContent =
+        "Your disguise: " + myAction + " | Safe checks: " + safeCount + " / 3";
+    });
+    choiceRow.appendChild(btn);
+  }
+
+  let checkTimer = setInterval(function () {
+    if (currentRoom !== "camilo") {
+      clearInterval(checkTimer);
+      return;
+    }
+
+    mirabelWatching = !mirabelWatching;
+
+    if (mirabelWatching) {
+      banner.className = "status-banner danger-banner";
+      banner.textContent = "👀 Mirabel is looking!";
+
+      if (myAction === crowdAction) {
+        safeCount++;
+        playBeep(620, 0.1);
+        myText.textContent =
+          "Your disguise: " + myAction + " | Safe checks: " + safeCount + " / 3";
+        if (safeCount >= 3) {
+          clearInterval(checkTimer);
+          finishRound(true, "Awesome disguise! You earned Camilo's bonus spark!");
+        }
+      } else {
+        clearInterval(checkTimer);
+        finishRound(false, "Mirabel spotted you! Match the crowd next time.");
+      }
+    } else {
+      banner.className = "status-banner safe-banner";
+      banner.textContent = "Mirabel looked away! Pick a disguise to match the crowd.";
+      let randomIndex = Math.floor(Math.random() * actions.length);
+      crowdAction = actions[randomIndex];
+      crowdText.textContent = "Crowd is: " + crowdAction;
+    }
+  }, 2600);
+
+  area.appendChild(banner);
+  area.appendChild(crowdText);
+  area.appendChild(myText);
+  area.appendChild(choiceRow);
+}
+
+// Button clicks
+document.getElementById("start-btn").addEventListener("click", function () {
+  playBeep(520, 0.1);
+  showScreen("hub-screen");
+});
+
+document.getElementById("back-hub-btn").addEventListener("click", function () {
+  showScreen("hub-screen");
+});
+
+document.getElementById("hub-btn").addEventListener("click", function () {
+  showScreen("hub-screen");
+});
+
+document.getElementById("retry-btn").addEventListener("click", function () {
+  startRoom(currentRoom);
+});
+
+document.getElementById("sound-btn").addEventListener("click", function () {
+  soundEnabled = !soundEnabled;
+  if (soundEnabled) {
+    this.textContent = "Sound: ON";
+  } else {
+    this.textContent = "Sound: OFF";
+    stopRoomMusic();
+  }
+});
+
+let roomButtons = document.querySelectorAll(".play-room-btn");
+for (let i = 0; i < roomButtons.length; i++) {
+  roomButtons[i].addEventListener("click", function () {
+    playBeep(440, 0.08);
+    let chosenRoom = this.getAttribute("data-room");
+    startRoom(chosenRoom);
+  });
+}
+
+document.getElementById("candle-room-btn").addEventListener("click", function () {
+  document.getElementById("finale-spark-count").textContent = countSparks();
+  playBeep(750, 0.3);
+  showScreen("finale-screen");
+  playRoomMusic("candle");
+});
+
+document.getElementById("restart-btn").addEventListener("click", function () {
+  sparks = {
+    isabela: false,
+    luisa: false,
+    dolores: false,
+    camilo: false
+  };
+  showScreen("title-screen");
+});
