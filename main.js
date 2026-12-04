@@ -52,7 +52,8 @@ function playBeep(freq, length) {
     }
     let osc = audioCtx.createOscillator();
     let gain = audioCtx.createGain();
-    osc.frequency.value = 0.1;
+    osc.frequency.value = freq;
+    gain.gain.value = 0.1;
     osc.connect(gain);
     gain.connect(audioCtx.destination);
     osc.start();
@@ -93,7 +94,7 @@ function countSparks() {
 
 function updateHub() {
     let total = countSparks();
-    document.getElementById("spark display").textContent = "Sparks:" + total + " / 4";
+    document.getElementById("spark-display").textContent = "Sparks:" + total + " / 4";
 
     let rooms = ["isabela", "luisa", "dolores", "camilo"];
     for (let i = 0; i < rooms.length; i++) {
@@ -170,7 +171,7 @@ function finishRound(didWin, message) {
 
 // 1. Isabela
 function setupIsabelaGame() {
-    document.getElementById("rooms-list").textContent = "Isabela's Garden";
+    document.getElementById("room-title").textContent = "Isabela's Garden";
     let help = document.getElementById("room-help");
     let area = document.getElementById("game-area");
     area.innerHTML = "";
@@ -266,7 +267,7 @@ function setupIsabelaGame() {
 
 // 2. Luisa: Move stone block onto 3 gaps
 function setupLuisaGame() {
-  document.getElementById("rooms-list").textContent = " Luisa's Town";
+  document.getElementById("room-title").textContent = " Luisa's Town";
   document.getElementById("room-help").textContent =
     "Use arrow keys or buttons to move onto all 3 gaps.";
   let area = document.getElementById("game-area");
@@ -287,7 +288,7 @@ function setupLuisaGame() {
 
   function drawLuisaBoard() {
     let cells = gridDiv.querySelectorAll(".cell");
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 9; i++) {
       cells[i].className = "cell";
       cells[i].textContent = "";
 
@@ -363,7 +364,7 @@ function setupLuisaGame() {
 
 // 3. Dolores: Gossip Hunt
 function setupDoloresGame() {
-  document.getElementById("rooms-list").textContent = "👂 Dolores's Window";
+  document.getElementById("room-title").textContent = "👂 Dolores's Window";
   document.getElementById("room-help").textContent =
     "Read the clue and click the person who likes you!";
   let area = document.getElementById("game-area");
@@ -404,7 +405,7 @@ function setupDoloresGame() {
 
 // 4. Camilo: Camouflage bonus room
 function setupCamiloGame() {
-  document.getElementById("rooms-list").textContent = " Camilo's Plaza";
+  document.getElementById("room-title").textContent = " Camilo's Plaza";
   document.getElementById("room-help").textContent =
     "Match your disguise to the crowd 3 times when Mirabel looks!";
   let area = document.getElementById("game-area");
@@ -492,6 +493,16 @@ document.getElementById("start-btn").addEventListener("click", function () {
 
 document.getElementById("back-hub-btn").addEventListener("click", function () {
   showScreen("hub-screen");
+});
+
+document.getElementById("reset-btn").addEventListener("click", function () {
+  sparks = {
+    isabela: false,
+    luisa: false,
+    dolores: false,
+    camilo: false
+  };
+  updateHub();
 });
 
 document.getElementById("hub-btn").addEventListener("click", function () {

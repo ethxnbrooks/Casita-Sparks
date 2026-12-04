@@ -11,7 +11,7 @@
             <!-- In-game Top Bar -->
             <div id="top-bar" class="top-bar hidden">
                 <button id="back-hub-btn" class="btn small-btn">Back to Hub</button>
-                <div id="spark display" class="sparks-text">Sparks: 0/4</div>
+                <div id="spark-display" class="sparks-text">Sparks: 0/4</div>
                 <button id="sound-btn" class="btn small-btn">Sound: ON</button>
                 <button id="reset-btn" class="btn small-btn">Reset Progress</button>
             </div>
@@ -74,6 +74,8 @@
         <!-- Game Screens -->
          <div id="game-screen" class="screen">
             <div class="card">
+                <h2 id="room-title">Room</h2>
+                <p id="room-help"></p>
                 <div class="game-header">
                     <div>
                         <div class="timer-box">Time: <span id="timer-num">00:35</span></div>
@@ -91,7 +93,7 @@
 
             <!-- Finish Game Screen -->
              <div id="finale-screen" class="screen">
-                <div class="card centre finale-box">
+                <div class="card center finale-box">
                     <h2>The Candle is Revived!</h2>
                     <p>You collected <span id="finale-spark-count">4</span> sparks and saved the miracle!</p>
                     <p class="small-note">You're a true miracle to the Madrigal family!</p>
@@ -101,6 +103,5 @@
          </div>
 
          <script src="main.js"></script>
-        </main>
     </body>
 </html>
