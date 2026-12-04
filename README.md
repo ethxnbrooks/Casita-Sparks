@@ -13,15 +13,21 @@
 - A secret game unlocked after reaching a certain level of the other games.
 <br>
 2. Characters
-- Isabela Madrigal
+- Isabela Madrigal 
+
 - Luisa Madrigal
+
 - Dolores Madrigal
+
 - Camilo Madrigal
 <br>
 3. Three simple words.
 - Enchanting
+
 - Interactive
+
 - Fun
+
 <br>
 4. Smallest shipment version
 - At least 2 playable characters
