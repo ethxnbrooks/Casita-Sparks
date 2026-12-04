@@ -31,3 +31,6 @@
 <br>
 4. Smallest shipment version
 - At least 2 playable characters
+
+
+For this project, AI was used in skimming for bugs and errors and figuring out why a specific feature could not work, otherwise the code and design was entirely built by me.
