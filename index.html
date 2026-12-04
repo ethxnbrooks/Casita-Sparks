@@ -28,9 +28,33 @@
                         <option value="30">Standard (30 seconds)</option>
                         <option value="20">Fast (20 seconds)</option>
                     </select>
-                </div>    
+                </div>
+                
+                <button id="start-btn" class="btn main-btn">Start Game</button>
                 </div>
              </div>
+
+             <!-- Hub Screen -->
+              <div id="hub-screen" class="screen">
+                <div class="card">
+                    <h2>The Casa Madrigal</h2>
+                    <p>Welcome to the Casa Madrigal! Obtain 4 sparks to open the Candle Room and save the Casita.</p>
+
+                    <div class="rooms-list">
+                        <div class="room-box" id="room-card-isabela">
+                            <span class="tag" id="tag-isabela">No Sparks.</span>
+                            <h3>Isabela's Garden</h3>
+                            <p><strong>Placement:</strong>Remember where the flowers go on the grid.</p>
+                            <button class="btn play-room-btn" data-room="isabela">Join Room</button>
+                        </div>
+
+                        <div class="room-box" id="room-card-luisa">
+                            <span class="tag" id="tag-luisa">No Sparks.</span>
+                            <h3>Luisa's Town</h3>
+                            <p><strong>Renovation:</strong>Move the stone blocs over all three gaps.</p>
+                            <button class="btn play-room-btn" data-room="luisa">Join Room</button>                        </div>
+                    </div>
+              </div>
         </div>
         </main>
     </body>
