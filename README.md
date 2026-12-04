@@ -3,9 +3,13 @@
 <br>
 1. Playable games
 - A card-memory game of different flowers starting simple gradually getting harder.
+
 - A rebuilding game of fixing broken or missing parts of the town.
+
 - A game for helping Dolores get over their love of their lives and look for another one by listening to people's gossips with her superhearing.
+
 - A shuffling game of trying to spot shapeshifted Camilo through the crowd.
+
 - A secret game unlocked after reaching a certain level of the other games.
 <br>
 2. Characters
