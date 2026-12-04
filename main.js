@@ -93,7 +93,7 @@ function countSparks() {
 
 function updateHub() {
     let total = countSparks();
-    document.getElementById("spark-display").textContent = "Sparks:" + total + " / 4";
+    document.getElementById("spark display").textContent = "Sparks:" + total + " / 4";
 
     let rooms = ["isabela", "luisa", "dolores", "camilo"];
     for (let i = 0; i < rooms.length; i++) {
@@ -170,7 +170,7 @@ function finishRound(didWin, message) {
 
 // 1. Isabela
 function setupIsabelaGame() {
-    document.getElementById("room-title").textContent = "Isabela's Garden";
+    document.getElementById("rooms-list").textContent = "Isabela's Garden";
     let help = document.getElementById("room-help");
     let area = document.getElementById("game-area");
     area.innerHTML = "";
@@ -266,7 +266,7 @@ function setupIsabelaGame() {
 
 // 2. Luisa: Move stone block onto 3 gaps
 function setupLuisaGame() {
-  document.getElementById("room-title").textContent = " Luisa's Town";
+  document.getElementById("rooms-list").textContent = " Luisa's Town";
   document.getElementById("room-help").textContent =
     "Use arrow keys or buttons to move onto all 3 gaps.";
   let area = document.getElementById("game-area");
@@ -363,7 +363,7 @@ function setupLuisaGame() {
 
 // 3. Dolores: Gossip Hunt
 function setupDoloresGame() {
-  document.getElementById("room-title").textContent = "👂 Dolores's Window";
+  document.getElementById("rooms-list").textContent = "👂 Dolores's Window";
   document.getElementById("room-help").textContent =
     "Read the clue and click the person who likes you!";
   let area = document.getElementById("game-area");
@@ -404,7 +404,7 @@ function setupDoloresGame() {
 
 // 4. Camilo: Camouflage bonus room
 function setupCamiloGame() {
-  document.getElementById("room-title").textContent = " Camilo's Plaza";
+  document.getElementById("rooms-list").textContent = " Camilo's Plaza";
   document.getElementById("room-help").textContent =
     "Match your disguise to the crowd 3 times when Mirabel looks!";
   let area = document.getElementById("game-area");
