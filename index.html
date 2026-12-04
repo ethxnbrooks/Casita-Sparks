@@ -3,10 +3,36 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
         <title>Casita Sparks</title>
     </head>
     <body>
-        <h1>Casita Sparks</h1>
-        <p>This is Casita Sparks.</p>
+        <div class="container">
+            <!-- In-game Top Bar -->
+            <div id="top-bar" class="top-bar hidden">
+                <button id="back-hub-btn" class="btn small-btn">Back to Hub</button>
+                <div id="spark display" class="sparks-text">Sparks: 0/3</div>
+                <button id="sound-btn" class="btn small-btn">Sound: ON</button>
+                <button id="reset-btn" class="btn small-btn">Reset Progress</button>
+            </div>
+            <!-- Title Screen -->
+             <div id="title-screen" cllass="screen active">
+                <div class="card center">
+                    <div class="big-emoji">🕯</div>
+                    <h1>Casita Sparks</h1>
+                    <p>The Casita is collapsing and the candle flickers! Collect 4 sparks to save it.</p>
+
+                <div class="pace-box">
+                    <label for="pace-select">Select your pace:</label>
+                    <select id="pace-select">
+                        <option value="45">Relaxed (45 seconds)</option>
+                        <option value="30">Standard (30 seconds)</option>
+                        <option value="20">Fast (20 seconds)</option>
+                    </select>
+                </div>    
+                </div>
+             </div>
+        </div>
+        </main>
     </body>
 </html>
